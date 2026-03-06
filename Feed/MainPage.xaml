@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Feed.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:converters="clr-namespace:Feed.Converters"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <!--  Criamos o ContentPage.Resources para declarar o uso dos converters  -->
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:StringToListConverter x:Key="StringToListConverter" />
+            <converters:TagToColorConverter x:Key="TagToColorConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <CollectionView ItemsSource="{Binding Posts}">
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <Border
+                    BackgroundColor="{AppThemeBinding Light=White,
+                                                      Dark=#1E1E1E}"
+                    Margin="12"
+                    Padding="0"
+                    Stroke="#E0E0E0"
+                    StrokeShape="RoundRectangle 20"
+                    StrokeThickness="1">
+
+                    <VerticalStackLayout Spacing="10">
+
+                        <Image Source="{Binding UrlImage}" />
+
+                        <!--  Título  -->
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="20"
+                            LineBreakMode="WordWrap"
+                            Margin="8,0,8,0"
+                            Text="{Binding Title}"
+                            TextColor="{AppThemeBinding Light=Black,
+                                                        Dark=White}" />
+
+                        <!--  Conteúdo  -->
+                        <Label
+                            FontSize="14"
+                            LineBreakMode="WordWrap"
+                            Margin="8,0,8,0"
+                            MaxLines="3"
+                            Text="{Binding Content}"
+                            TextColor="{AppThemeBinding Light=#666666,
+                                                        Dark=#CCCCCC}" />
+
+                        <!--  TAGS  -->
+                        <HorizontalStackLayout
+                            BindableLayout.ItemsSource="{Binding Tags, Converter={StaticResource StringToListConverter}}"
+                            Margin="12,4,12,0"
+                            Spacing="6">
+
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Border
+                                        BackgroundColor="{Binding ., Converter={StaticResource TagToColorConverter}}"
+                                        HeightRequest="22"
+                                        MinimumWidthRequest="54"
+                                        Padding="10,0"
+                                        StrokeShape="RoundRectangle 11"
+                                        StrokeThickness="0">
+
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="9"
+                                            HorizontalTextAlignment="Center"
+                                            Text="{Binding .}"
+                                            TextColor="White"
+                                            TextTransform="Uppercase"
+                                            VerticalTextAlignment="Center" />
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+
+                        </HorizontalStackLayout>
+
+                        <!--  Rodapé  -->
+                        <HorizontalStackLayout Margin="0,8,0,0">
+                            <Label
+                                FontSize="12"
+                                Margin="8,0,0,0"
+                                Text="Autor:"
+                                TextColor="{AppThemeBinding Light=#888888,
+                                                            Dark=#AAAAAA}" />
+
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="12"
+                                HorizontalOptions="StartAndExpand"
+                                Margin="4,0,8,10"
+                                Text="{Binding Author}"
+                                TextColor="{AppThemeBinding Light=#444444,
+                                                            Dark=#DDDDDD}" />
+                        </HorizontalStackLayout>
+
+                    </VerticalStackLayout>
+
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>
